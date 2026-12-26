@@ -1,0 +1,4 @@
+{
+  "_comentario": "Copie este arquivo para 'senha.json' (mesma pasta) e troque o valor abaixo pela senha do vendedor. O 'senha.json' real não entra no Git.",
+  "Senha": "TROCAR-ESTA-SENHA"
+}

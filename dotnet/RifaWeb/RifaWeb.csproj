@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <!-- Permite rodar com "dotnet RifaWeb.dll" numa pasta publicada, sem instalar o SDK no servidor -->
+    <RootNamespace>RifaWeb</RootNamespace>
+  </PropertyGroup>
+
+</Project>
