@@ -1,6 +1,8 @@
 <?php
 // API da rifa: guarda os números vendidos em data/rifa.json
 $cfg = require __DIR__ . '/config.php';
+// Quantidade e valor vêm de settings.php (assim a senha em config.php não precisa mudar)
+if (file_exists(__DIR__ . '/settings.php')) $cfg = array_merge($cfg, require __DIR__ . '/settings.php');
 // Sessão do vendedor: guardada em data/sessions e válida por 30 dias (para o app instalado não pedir senha toda hora)
 $sessDir = __DIR__ . '/data/sessions';
 if (!is_dir($sessDir)) @mkdir($sessDir, 0700, true);

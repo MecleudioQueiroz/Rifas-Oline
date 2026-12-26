@@ -1,7 +1,7 @@
 (() => {
   const SELLER_PAGE = window.MODO === 'vendedor';
   const WA = '5569993662258', PIX = '95666222287';
-  let TOTAL = 250, PRICE = 10;
+  let TOTAL = 200, PRICE = 10;
   const $ = s => document.querySelector(s), root = $('#root');
   const brl = v => v.toLocaleString('pt-BR', {style:'currency', currency:'BRL'});
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -24,7 +24,7 @@
   async function refresh(quiet) {
     try {
       const j = await api('list');
-      loadErr = false; isAdmin = j.vendedor; TOTAL = j.total; PRICE = j.valor; sold = j.vendidos; loaded = true;
+      loadErr = false; isAdmin = j.vendedor; TOTAL = j.total; PRICE = j.valor; sold = j.vendidos; Object.keys(sold).forEach(k => { if (+k > TOTAL) delete sold[k]; }); loaded = true;
       let dropped = [...sel].filter(n => sold[n] !== undefined);
       dropped.forEach(n => sel.delete(n)); if (dropped.length) { persistSel(); toast('Número(s) ' + dropped.join(', ') + ' foram vendidos e saíram da sua escolha.'); }
       if (modalN === null && !shareUrl && !(document.activeElement && document.activeElement.id === 'search')) render();
@@ -39,12 +39,12 @@
     <span class="pill italic">🎗️ Participe e contribua com essa causa tão especial!</span>
     <p class="plain">Contamos com sua solidariedade!</p>
     <span class="pill" style="font-size:21px;padding:5px 14px">🎁 PRÊMIO: 1 KIT DA NATURA</span>
-    <div class="row2"><span class="pill">💰 Valor do número: R$ 10,00</span><span class="pill">🎟️ Quantidade: 250 números</span></div>
+    <div class="row2"><span class="pill">💰 Valor do número: R$ 10,00</span><span class="pill">🎟️ Quantidade: ${TOTAL} números</span></div>
     <span class="banner">📌 CHAVE PIX PARA PARTICIPAR:</span><span class="pix">📱 ${PIX}</span>
     <div style="font-weight:900;font-size:18px;margin-top:4px">👤 Titular: RICHARDSON DA SILVA FERREIRA</div>
     <span class="pill" style="margin-top:6px">✅ Envie o comprovante para confirmar sua participação.</span>
     <span class="wa-pill">🟢 69 99366-2258 - WHATSAPP</span>
-    <span class="pill" style="margin-top:9px">📢 <b>ATENÇÃO:</b> O sorteio será realizado após a venda de todos os 250</span>
+    <span class="pill" style="margin-top:9px">📢 <b>ATENÇÃO:</b> O sorteio será realizado após a venda de todos os ${TOTAL}</span>
     <p class="plain" style="font-size:19px">Que Deus abençoe cada pessoa que contribuir com essa causa!</p>`;
   }
 
@@ -163,13 +163,13 @@
     fit('Participe e contribua com essa causa tão especial!', W / 2, 176, 760, 28, 500, SERIF, INK, 'italic');
     pill(180, 198, 540, 54, PILL, '🎁 PRÊMIO: 1 KIT DA NATURA', 32, 900, SANS, INK);
     pill(60, 264, 420, 48, PILL, '💰 Valor do número: R$ 10,00', 24, 800, SANS, INK);
-    pill(492, 264, 348, 48, PILL, '🎟️ Quantidade: 250 números', 24, 800, SANS, INK);
+    pill(492, 264, 348, 48, PILL, `🎟️ Quantidade: ${TOTAL} números`, 24, 800, SANS, INK);
     pill(165, 324, 570, 50, ROSE, '📌 CHAVE PIX PARA PARTICIPAR:', 32, 900, SANS, '#fff');
     pill(250, 380, 400, 56, PILL, '📱 95666222287', 44, 900, SANS, INK);
     fit('👤 Titular: RICHARDSON DA SILVA FERREIRA', W / 2, 462, 760, 30, 900, SANS, INK);
     pill(115, 486, 670, 44, PILL, '✅ Envie o comprovante para confirmar sua participação.', 24, 800, SANS, INK);
     pill(195, 540, 510, 50, ROSE, '🟢 69 99366-2258 - WHATSAPP', 30, 900, SANS, '#fff');
-    pill(40, 600, 820, 44, PILL, '📢 ATENÇÃO: O sorteio será realizado após a venda de todos os 250', 24, 800, SANS, INK);
+    pill(40, 600, 820, 44, PILL, `📢 ATENÇÃO: O sorteio será realizado após a venda de todos os ${TOTAL}`, 24, 800, SANS, INK);
     fit('Que Deus abençoe cada pessoa que contribuir com essa causa!', W / 2, 670, 800, 28, 500, SERIF, INK, 'italic');
 
     // quantidade vendida / livres
@@ -179,12 +179,12 @@
     pill(110, 764, 680, 54, ROSE, '📋 Números livres ficam em branco', 30, 900, SANS, '#fff');
 
     // grade
-    const gx = 20, gy = 832, cw = 86, rh = 28, rows = TOTAL / 10;
+    const gx = 20, gy = 832, cw = 86, rh = Math.min(40, Math.floor(700 / (TOTAL / 10))), rows = TOTAL / 10;
     rr(gx - 2, gy - 2, cw * 10 + 4, rh * rows + 4, 6); c.fillStyle = '#fff'; c.fill();
     for (let i = 1; i <= TOTAL; i++) {
       const col = (i - 1) % 10, row = Math.floor((i - 1) / 10), x = gx + col * cw, y = gy + row * rh, isSold = sold[i] !== undefined;
       if (isSold) { c.fillStyle = '#c9dcf5'; c.fillRect(x, y, cw, rh); }
-      c.font = `900 21px ${SANS}`; const tw = c.measureText(String(i)).width;
+      c.font = `900 ${Math.round(rh * .75)}px ${SANS}`; const tw = c.measureText(String(i)).width;
       c.fillStyle = isSold ? '#1d3a73' : INK; c.fillText(String(i), x + cw / 2, y + rh / 2 + 1);
       if (isSold) { c.fillRect(x + cw / 2 - tw / 2 - 2, y + rh / 2 + 1, tw + 4, 2.5); }
     }
