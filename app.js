@@ -35,10 +35,10 @@
   function header() {
     return `<div class="flower f-tl">🕊️</div><div class="flower f-tr">🕊️</div>
     <div class="title-wrap"><span>💍</span><h1>RIFA</h1></div>
-    <span class="pill" style="font-size:17px;font-weight:900">💍 Rifa beneficente para casamento</span>
+    <span class="pill" style="font-size:19px;font-weight:900">💍 Casamento Richardson e Tainã</span>
     <span class="pill italic">🎗️ Participe e contribua com essa causa tão especial!</span>
     <p class="plain">Contamos com sua solidariedade!</p>
-    <span class="pill" style="font-size:21px;padding:5px 14px">🎁 PRÊMIO: 1 KIT DA NATURA</span>
+    <span class="pill" style="font-size:21px;padding:5px 14px">🎁 PRÊMIO: 1 KIT DA NATURA (R$ 367,00)</span>
     <div class="row2"><span class="pill">💰 Valor do número: R$ 10,00</span><span class="pill">🎟️ Quantidade: ${TOTAL} números</span></div>
     <span class="banner">📌 CHAVE PIX PARA PARTICIPAR:</span><span class="pix">📱 ${PIX}</span>
     <div style="font-weight:900;font-size:18px;margin-top:4px">👤 Titular: RICHARDSON DA SILVA FERREIRA</div>
@@ -159,9 +159,9 @@
 
     // cabeçalho
     pill(250, 10, 400, 84, PILL, '💍 RIFA', 68, 900, SERIF, WINE, '', true);
-    pill(70, 104, 760, 48, 'rgba(214,227,245,.85)', '💍 RIFA BENEFICENTE PARA CASAMENTO', 29, 900, SANS, INK);
+    pill(70, 104, 760, 48, 'rgba(214,227,245,.85)', '💍 CASAMENTO RICHARDSON E TAINÃ', 30, 900, SANS, INK);
     fit('Participe e contribua com essa causa tão especial!', W / 2, 176, 760, 28, 500, SERIF, INK, 'italic');
-    pill(180, 198, 540, 54, PILL, '🎁 PRÊMIO: 1 KIT DA NATURA', 32, 900, SANS, INK);
+    pill(180, 198, 540, 54, PILL, '🎁 PRÊMIO: 1 KIT DA NATURA (R$ 367,00)', 28, 900, SANS, INK);
     pill(60, 264, 420, 48, PILL, '💰 Valor do número: R$ 10,00', 24, 800, SANS, INK);
     pill(492, 264, 348, 48, PILL, `🎟️ Quantidade: ${TOTAL} números`, 24, 800, SANS, INK);
     pill(165, 324, 570, 50, ROSE, '📌 CHAVE PIX PARA PARTICIPAR:', 32, 900, SANS, '#fff');
